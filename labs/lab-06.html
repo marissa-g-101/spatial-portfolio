@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06 · Marissa Gani</title>
+
+<!-- Note the ../ — this page is inside the labs folder, so it has to
+     look one level up to find the stylesheet. -->
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Marissa Gani</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#labs">Labs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="entry">
+  <div class="wrap wrap-narrow">
+
+    <p class="kicker">Lab 06 · November 2026</p>
+
+    <!-- EDIT THIS: a title that says what you found, not what you did.
+         "Where the metro does not go" beats "Lab 1 report". -->
+    <h1>Entry 6: Estimating GDP With Light</h1>
+
+    <!-- ============================================================
+         The six parts. Every entry in this course has all six.
+         Do not delete a heading — if a section is thin, that is
+         information too.
+         ============================================================ -->
+
+    <h2>The question</h2>
+    <p>
+      Does changing the rule for GDP and neighboring provinces change the conclusion?
+    </p>
+
+    <h2>The data</h2>
+    <p>
+      Data from: 2024 GDP and 2024 nighttime light from China Statistical Yearbook (2025 preliminary). Hong Kong, Macau, and Taiwan are not included in 31 provinces list. Hainan was kept with no neighbors with the queen rule. <br>
+Script from: https://code.earthengine.google.com/433e93bbfb07d181cf7f0ac35683537a
+
+ 
+
+    </p>
+
+    <h2>The method</h2>
+    <p>
+   Script code was run in Google Earth Engine. Rule was changed from “queen” to “knn4” and run again to produce different results. 
+
+
+ </p>
+
+
+    <!-- ============================================================
+         YOUR MAP
+         Two options:
+
+         1. An image. Export a PNG from ArcGIS or QGIS, put it in this
+            labs folder, and change the src below to your filename
+            (for example src="map-01.png").
+
+         2. A live web map. Publish it in ArcGIS Online, choose Share,
+            then Embed, and paste the src URL into the <iframe> line.
+
+         Delete whichever one you are not using.
+         ============================================================ -->
+    
+                  
+      <figure>
+     <img src="change.png" alt="Change layer of light in Shanghai between 2024 and 2014.">
+      <figcaption>
+        Figure 1: VIIRS annual composites. Change layer between 2024 minus 2014, zoomed in to Shanghai until individual cells visible.
+</figcaption>
+
+           <figure>
+     <img src="queen.png" alt="Comparison between statistics of Model A and Model B.">
+      <figcaption>
+        Figure 2: Comparison between Model A (GDP per person) and Model B (total GDP) R-squared values, Moran's I, and p-values. Model B residuals, queen contiguity neighbor rule, 999 permutations. Listed in Google Earth Engine Console. </figcaption>
+
+          
+                 
+      
+    <h2>What I found</h2>
+    <p>
+      From the R-squared values, the total GDP light had a higher value and thus would represent the data better. Looking at the model residuals and error map, the p-value for model B was also lower than for model A, representing values that are more statistically significant. Even changing the neighboring rule from “queen” to “knn4”, the p-values ratio remained the same, with model B being more statistically significant.
+
+
+
+
+    </p>
+
+    <h2>What this does not show</h2>
+    <div class="limits">
+      <p>
+        R2 values often do not show how mistakes are clustered, leaving out a spatial argument that can only be seen on the map of errors. Although it seems a better R-squared value can help answer the questions to a better extent, the model could be missing something geographical.
+
+      </p>
+      <p>
+        <strong>AI use:</strong> No AI tools were used
+        for this entry.
+      </p>
+    </div>
+
+    <a class="back" href="../index.html#labs">← Back to all labs</a>
+
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap wrap-narrow">
+    <p>Marissa Gani · SOCS-SHU 205 · NYU Shanghai · Fall 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
