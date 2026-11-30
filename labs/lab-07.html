@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 07 · Marissa Gani</title>
+
+<!-- Note the ../ — this page is inside the labs folder, so it has to
+     look one level up to find the stylesheet. -->
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Marissa Gani</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#labs">Labs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="entry">
+  <div class="wrap wrap-narrow">
+
+    <p class="kicker">Lab 07 · November 2026</p>
+
+    <!-- EDIT THIS: a title that says what you found, not what you did.
+         "Where the metro does not go" beats "Lab 1 report". -->
+    <h1>Entry 7: Siting a New Hospital</h1>
+
+    <!-- ============================================================
+         The six parts. Every entry in this course has all six.
+         Do not delete a heading — if a section is thin, that is
+         information too.
+         ============================================================ -->
+
+    <h2>The question</h2>
+    <p>
+      How do we claim and score which location is the best to site a new hospital?
+    </p>
+
+    <h2>The data</h2>
+    <p>
+      Data: LAB07_simplified_sites.gpkg downloaded from Brightspace.  <br>
+Data from OpenStreetMap hospitals and roads (© OpenStreetMap contributors) in EPSG:32651 and distances in metres. Layers include: candidates, homes, hospitals, and main roads. Candidate list was built with a 1100m rule: each site cannot be within 1100m of an existing hospital, leaving 69 candidates. All candidates lie in an 800m grid, excluding ones on water or buildings too. Homes include 127 residential compounds, with number of occupants defined with floor_m2 floor area. Hospitals include 25 existing hospitals from OpenStreetMap from 2026-09-21. Main roads are defined by what is accessible to an ambulance. 
+
+
+ 
+
+    </p>
+
+    <h2>The method</h2>
+    <p>
+   Data imported into QGIS. Field Calculator was used to create 3 separate rankings of distance to hospital, road accessibility, and coverage. Candidates and homes were styled with Graduated points, and hospitals with a cross. <br>
+Score_a: 0.3 * "s_hosp" + 0.2 * "s_road" + 0.5 * "s_cov" <br>
+Score_b: 0.2 * "s_hosp" + 0.6 * "s_road" + 0.2 * "s_cov" <br>
+Score_raw: 0.3 * "s_hosp" + 0.2 * "s_road" + 0.5 * "cov_pct" <br>
+ 
+
+
+ </p>
+
+
+    <!-- ============================================================
+         YOUR MAP
+         Two options:
+
+         1. An image. Export a PNG from ArcGIS or QGIS, put it in this
+            labs folder, and change the src below to your filename
+            (for example src="map-01.png").
+
+         2. A live web map. Publish it in ArcGIS Online, choose Share,
+            then Embed, and paste the src URL into the <iframe> line.
+
+         Delete whichever one you are not using.
+         ============================================================ -->
+    
+                  
+      <figure>
+     <img src="hospital.png" alt="Map of locations ranked by distance to hospital.">
+      <figcaption>
+        Figure 1: Map 1 ranked by score_a, a coverage-based determination. Weights: 0.3/0.2/0.5 for hospital/road/coverage, respectively. 0.3 * "s_hosp" + 0.2 * "s_road" + 0.5 * "s_cov"
+</figcaption>
+
+           <figure>
+     <img src="b.png" alt="Table of locations ranked by proximity to accessible road.">
+      <figcaption>
+        Figure 2: Attribute table ranked by score_b, a road and accessibility based determination. Weights: 0.2/0.6/0.2  for hospital/road/coverage, respectively. 0.2 * "s_hosp" + 0.6 * "s_road" + 0.2 * "s_cov" </figcaption>
+
+          
+                 
+      
+    <h2>What I found</h2>
+    <p>
+      Using each set of criteria, the candidate points were given a value and scored with weighted overlay. Searching with many factors often gives different results, as we see with different locations proving to be better for different criteria. For distance to hospital, S51 and S50 are the best locations, but that order switches to S50 then S51 for road definitions. These outputs also completely change when considering nearby home coverage, as the top locations are not close to people at all. Choosing to include more outputs at the same time (for example building 5 sites instead of only 1) results in too many sets to check and requires a heuristic.
+
+
+
+
+    </p>
+
+    <h2>What this does not show</h2>
+    <div class="limits">
+      <p>
+        Even before the rules and weighting algorithms apply, decisions were made beforehand on what points to even consider. In this study, the candidate site points we worked with were already excluding locations that were 1100m away from another hospital. All relevant definitions also affect weighting (floor area as relative size), and the final map never shows this.
+
+      </p>
+      <p>
+        <strong>AI use:</strong> No AI tools were used
+        for this entry.
+      </p>
+    </div>
+
+    <a class="back" href="../index.html#labs">← Back to all labs</a>
+
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap wrap-narrow">
+    <p>Marissa Gani · SOCS-SHU 205 · NYU Shanghai · Fall 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
